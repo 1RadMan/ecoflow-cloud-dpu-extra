@@ -306,7 +306,7 @@ class Wave3(BaseInternalDevice):
 class Wave3ClimateEntity(ClimateEntity):
     _attr_has_entity_name = True
     _attr_name = "Climate"
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_should_poll = True
 
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.COOL, HVACMode.HEAT, HVACMode.FAN_ONLY, HVACMode.DRY, HVACMode.HEAT_COOL]
@@ -367,21 +367,21 @@ class Wave3ClimateEntity(ClimateEntity):
         return features
 
     @property
-    def current_temperature(self) -> Optional[float]:
+    def native_current_temperature(self) -> Optional[float]:
         return self._params().get("temp_ambient")
 
     @property
-    def target_temperature(self) -> Optional[float]:
+    def native_target_temperature(self) -> Optional[float]:
         if self.hvac_mode in (HVACMode.DRY, HVACMode.FAN_ONLY, HVACMode.HEAT_COOL):
             return None
         return self._params().get("current_temp_set", 22.0)
 
     @property
-    def target_temperature_high(self) -> Optional[float]:
+    def native_target_temperature_high(self) -> Optional[float]:
         return self._params().get("current_temp_upper", 24.0)
 
     @property
-    def target_temperature_low(self) -> Optional[float]:
+    def native_target_temperature_low(self) -> Optional[float]:
         return self._params().get("current_temp_lower", 20.0)
 
     @property
